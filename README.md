@@ -21,9 +21,8 @@ The 2026-10-04 repair line corrects several manuscript-facing definitions while 
 AIDO-BBA/
 ├── aido_bba/                  # configuration, schema validation, demo pipeline, repaired audit contract
 ├── configs/                   # example local-path configuration
-├── notebooks/                 # sequential, reader-friendly notebooks
 ├── scripts/
-│   ├── primary_brca/          # primary audit cells in execution order
+│   ├── primary_brca/          # primary audit cell sources in execution order
 │   ├── recommendation/        # specificity and constrained-null audits
 │   └── external/              # METABRIC, GSE96058, and KIRC stress tests
 ├── demo/                      # deterministic self-contained execution demonstration
@@ -67,18 +66,13 @@ cp configs/config.example.json config.local.json
 
 ## Recommended execution order
 
-1. `notebooks/01_primary_brca_audit.ipynb`
-2. `scripts/recommendation/02_recommendation_specificity_audit.py`
-3. `scripts/recommendation/03_recommendation_null_audit.py`
-4. `scripts/external/04_metabric_dataset_replacement.py`
-5. `scripts/external/05_gse96058_endpoint_replacement.py`
-6. `scripts/external/06_kirc_cancer_type_replacement.py`
+The compact synthetic demonstration below is the recommended first run. For data-authorized reproduction, the primary BRCA analysis is distributed as ordered Python cell sources, not an integrated notebook:
 
-Run commands from the repository root so that the `aido_bba` package is importable:
+1. Inspect `scripts/primary_brca/` and execute the numbered cell sources in their documented order in a shared Python/IPython working session. They can depend on definitions established by previous cells and on locally generated outputs; do not treat them as independent entry points.
+2. After a valid primary run, inspect and run `scripts/recommendation/02_recommendation_specificity_audit.py` and `scripts/recommendation/03_recommendation_null_audit.py`, using the correct local run directory.
+3. Evaluate the replacement stress-test sources under `scripts/external/`. These are not frozen-model external validation.
 
-```bash
-python scripts/external/04_metabric_dataset_replacement.py
-```
+Configure private data paths first. Start from the repository root and set the import path if needed (PowerShell: `$env:PYTHONPATH = (Get-Location).Path`; Bash: `export PYTHONPATH="$PWD"`). See [reproducibility and public-data boundaries](docs/REPRODUCIBILITY.md) for the supported smoke test, the cell-source limitation, and safe output handling. Full cohort reproduction requires the original source data and a separately verified execution environment; no complete cohort replay is asserted by this repository-maintenance update.
 
 ## Compact self-contained demonstration
 
@@ -117,7 +111,11 @@ The repository does **not** redistribute TCGA, METABRIC, GSE96058, GO/MSigDB, HG
 - Fuzzy explanatory memberships are independent per-axis magnitudes; overlapping high memberships are valid by construction.
 - Audit follow-up flags are overlapping computational outputs, not patient-management recommendations.
 - External analyses retrain compatible models and are replacement stress tests, not frozen-model validation.
-- Generated results, large matrices, and patient-level reports are ignored by Git by default.
+- Local configuration, common private-data directories, and demo/run outputs are excluded by the repository's [ignore rules](.gitignore). These are a safeguard, not a complete confidentiality check; do not commit governed source data or patient-level reports.
+
+## Public maintenance status
+
+The 2026-12-18 maintenance update on `main` improves public documentation, output exclusions, repository metadata, and synthetic regression checks. It leaves the v1.1.0 scientific definitions, software version, release tag and license unchanged. See [CHANGELOG.md](CHANGELOG.md) for the maintenance scope.
 
 ## Citation and release status
 

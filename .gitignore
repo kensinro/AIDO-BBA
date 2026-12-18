@@ -1,0 +1,42 @@
+# Local paths, environment and credentials
+config.local.json
+config.*.local.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Data and generated analysis output (keep synthetic demo inputs tracked)
+/data/
+/AIDO-Data/
+/AIDO-Temp/
+/outputs/
+/output/
+/results/
+/Results/
+/demo/demo_outputs/
+/manuscripts/
+/Manuscripts/
+/evidence/
+/Evidence/
+/Submission_Package*/
+/submission_package*/
+*.log
+*.tmp
+
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

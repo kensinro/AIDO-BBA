@@ -1,11 +1,13 @@
 {
-  "schema_version": "2.0",
+  "schema_version": "2.1",
+  "software_version": "1.1.0",
   "release_version": "1.1.0",
-  "manifest_status": "release-candidate",
-  "generated_for_branch": "repair/2026-10-04-bba1.0",
+  "manifest_status": "main-branch-public-maintenance",
+  "maintenance_date": "2026-12-18",
+  "base_main_commit": "42360f48139b8b881f414b353307ce9a172c3ddc",
   "inventory_source": "Git tree",
-  "file_count": 111,
-  "note": "The authoritative exhaustive file inventory is the Git tree for the release commit. This compact manifest records release-critical artifacts and avoids stale duplicated byte-count inventories.",
+  "file_count": 107,
+  "note": "The authoritative inventory is the Git tree; this manifest records current main-branch public critical artifacts and original release provenance, not a new versioned release. It excludes its own blob digest.",
   "release_critical_files": {
     ".github/workflows/ci.yml": {
       "blob_sha": "2c068931ab8e5a37092a3bbb9ed6467209e3e006",
@@ -28,8 +30,8 @@
       "role": "license terms"
     },
     "README.md": {
-      "blob_sha": "3d92417ed1eed835824a7582cabf93fdcaab1bab",
-      "bytes": 6936,
+      "blob_sha": "29da076a7cd8c71a362fcdf49fd61fd30d062382",
+      "bytes": 8871,
       "role": "public scientific and execution scope"
     },
     "aido_bba/__init__.py": {
@@ -43,14 +45,34 @@
       "role": "repaired scientific audit contract"
     },
     "docs/SCIENTIFIC_REPAIR_CONTRACT_2026-10-04.md": {
-      "blob_sha": "e820d25c7f1e9333314154d96064e4b03d4fdcd7",
-      "bytes": 5038,
+      "blob_sha": "a31d05384be864816e3d0d48a54c4c957d143fcc",
+      "bytes": 5381,
       "role": "scientific repair provenance"
     },
     "tests/test_audit_contract.py": {
       "blob_sha": "f092986bd1a76657342f34c6a5cb1ff2f24842e0",
       "bytes": 2328,
       "role": "repair regression tests"
+    },
+    ".gitignore": {
+      "blob_sha": "893f9e09bf47c28a3ca678354eb6e99b355b1b65",
+      "bytes": 589,
+      "role": "common local-data/output/credential exclusions"
+    },
+    "docs/REPRODUCIBILITY.md": {
+      "blob_sha": "24109ad09a5c05b709b4757067ae71d2a9dc2d35",
+      "bytes": 2798,
+      "role": "public reproducibility guidance"
+    },
+    "tests/test_public_scope.py": {
+      "blob_sha": "c30dbdcd335fbefb0e841b951c75ba22b549e8bb",
+      "bytes": 2422,
+      "role": "synthetic and ignore-rule regressions"
+    },
+    "CHANGELOG.md": {
+      "blob_sha": "0a8cf0df367de5716fd84c7f170435d5500169ec",
+      "bytes": 942,
+      "role": "main-branch maintenance history"
     }
   },
   "version_alignment": {
@@ -66,9 +88,18 @@
   },
   "release_gate": {
     "historical_v1_0_1_preserved": true,
-    "v1_1_0_tag_created": false,
-    "v1_1_0_release_created": false,
+    "v1_1_0_tag_created": true,
+    "v1_1_0_release_created": true,
+    "v1_1_0_tag_commit": "7dabd582e80600024e8c19988249541e2a2d4c79",
+    "v1_1_0_release_published_at": "2026-10-05T03:48:37Z",
     "zenodo_v1_1_0_deposition_verified": false,
-    "final_release_requires_green_ci": true
+    "new_release_created_by_maintenance": false
+  },
+  "maintenance_scope": "Documentation, default output/configuration exclusions, synthetic regression tests, and current manifest metadata only; no new scientific findings, manuscript or governed data published.",
+  "local_validation": {
+    "synthetic_demo": "PASS",
+    "direct_assertion_checks": 11,
+    "full_pytest_suite": "not run locally; GitHub Actions configured for the full suite",
+    "new_scientific_replay": false
   }
 }
